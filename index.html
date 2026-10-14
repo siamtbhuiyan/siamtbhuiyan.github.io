@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siam Tahsin Bhuiyan</title>
+<meta name="description" content="Siam Tahsin Bhuiyan: medical image analysis and deep learning. Anatomy-guided, efficient models for pelvic and pulmonary imaging. Research Assistant at MIRA Wing, CCDS, Independent University, Bangladesh.">
+<meta property="og:title" content="Siam Tahsin Bhuiyan">
+<meta property="og:description" content="Medical image analysis and deep learning: anatomy-guided, efficient models for pelvic and pulmonary imaging.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/photo.jpg">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: one reading column with a narrow label rail on desktop, stacked on phones.
+   Look: a radiographic light box. Cool film greys, one cyan-teal accent used for links and data. */
+:root{
+  --bg:#F2F5F5; --surface:#FFFFFF; --fg:#121C1D; --muted:#566669; --rule:#D3DBDC;
+  --accent:#0A6C74; --accent-soft:#D9ECEC;
+  --display:'Newsreader',Georgia,'Times New Roman',serif;
+  --body:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B1213; --surface:#111B1C; --fg:#E4EEEE; --muted:#8FA4A6; --rule:#243436;
+  --accent:#6FD3D0; --accent-soft:#12302F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1213; --surface:#111B1C; --fg:#E4EEEE; --muted:#8FA4A6; --rule:#243436;
+  --accent:#6FD3D0; --accent-soft:#12302F; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1040px;margin:0 auto}
+header.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);
+  display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px 0}
+.bar nav{display:flex;gap:18px;flex-wrap:wrap;font:500 13px var(--mono);letter-spacing:.02em}
+.bar nav a{color:var(--muted);text-decoration:none}
+.bar nav a:hover{color:var(--fg)}
+.toggle{font:500 12px var(--mono);color:var(--muted);background:none;border:1px solid var(--rule);padding:5px 10px;border-radius:3px;cursor:pointer}
+.toggle:hover{color:var(--fg);border-color:var(--muted)}
+.hero{padding:56px 0 44px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px 48px;align-items:start}
+.hero .txt{display:flex;flex-direction:column;gap:26px;min-width:0}
+.portrait{width:260px;aspect-ratio:1;object-fit:cover;object-position:50% 25%;border:1px solid var(--rule);border-radius:3px}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font:400 clamp(44px,7.4vw,84px)/.98 var(--display);letter-spacing:-.02em;margin:10px 0 0;text-wrap:balance}
+h1 em{font-style:italic;color:var(--accent)}
+.lede{font:400 clamp(20px,2.5vw,26px)/1.4 var(--display);max-width:36ch;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px 26px;font:400 13px var(--mono);color:var(--muted);margin:0;padding:0;list-style:none}
+.facts b{color:var(--fg);font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 14px var(--body);padding:9px 14px;border:1px solid var(--rule);background:var(--surface);color:var(--fg);text-decoration:none;border-radius:3px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn.primary:hover{color:var(--bg);filter:brightness(1.08)}
+section{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:8px 40px;padding:44px 0;border-top:1px solid var(--rule)}
+section>h2{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
+.body{min-width:0;display:flex;flex-direction:column;gap:28px}
+h3{font:500 24px/1.2 var(--display);margin:0;text-wrap:balance}
+p{margin:0;max-width:66ch}
+.meta{font:400 12.5px var(--mono);color:var(--muted)}
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 32px}
+.topics h3{font-size:21px;margin-bottom:8px}
+.topics p{font-size:15px;color:var(--muted)}
+.headed{border-left:2px solid var(--accent);padding-left:18px}
+.headed .meta{margin-bottom:6px;text-transform:uppercase;letter-spacing:.1em}
+.thesis{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.thesis h3{font-size:26px}
+.tag{align-self:flex-start;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);padding:2px 8px;border-radius:2px}
+.feature{background:var(--surface);border:1px solid var(--rule);padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,310px);gap:28px;border-radius:4px}
+.feature>div{display:flex;flex-direction:column;gap:12px;min-width:0}
+.gate{margin:0}
+.gate figcaption{font:400 12px/1.5 var(--mono);color:var(--muted);margin-bottom:10px}
+.gate .row{display:grid;grid-template-columns:96px minmax(0,1fr) 54px;align-items:center;gap:10px;margin-top:12px;font:400 12.5px var(--mono)}
+.gate .track{height:12px;background:var(--accent-soft);position:relative}
+.gate .fill{position:absolute;inset:0 auto 0 0;background:var(--accent)}
+.gate .val{text-align:right;font-variant-numeric:tabular-nums}
+.stat{display:flex;gap:28px;flex-wrap:wrap;margin-top:4px}
+.stat div{font:400 12px var(--mono);color:var(--muted)}
+.stat b{display:block;font:400 34px/1 var(--display);color:var(--fg);margin-bottom:4px;font-variant-numeric:tabular-nums}
+.fig{margin:0;background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:24px;align-items:start}
+.fig img{border:1px solid var(--rule);background:#fff}
+.fig>div{display:flex;flex-direction:column;gap:10px}
+.fig h3{font-size:22px}
+.fig p{font-size:15px;color:var(--muted)}
+.posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.poster{display:flex;flex-direction:column;gap:10px}
+.poster a.thumb{display:block;border:1px solid var(--rule);background:#fff}
+.poster a.thumb:hover{border-color:var(--accent)}
+.poster img{width:100%;aspect-ratio:5519/7802;object-fit:cover}
+.poster h3{font-size:19px}
+.poster .meta a{margin-right:12px}
+.arc{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.arc li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px dashed var(--rule)}
+.arc li:last-child{border-bottom:0}
+.arc .n{font:500 12px var(--mono);color:var(--accent);padding-top:3px}
+.arc strong{font-weight:600}
+.arc span{color:var(--muted);font-size:15px}
+.pubs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.pubs li{padding:14px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;font-size:15px}
+.pubs li:first-child{padding-top:0}
+.pubs .t{font:500 18px/1.3 var(--display)}
+.pubs .t a{color:var(--fg);text-decoration-color:var(--rule)}
+.pubs .t a:hover{color:var(--accent);text-decoration-color:var(--accent)}
+.pubs .v{color:var(--muted);font-size:14px}
+.pubs .v a{margin-right:10px}
+.pubs .st{font:500 12px var(--mono);color:var(--muted);text-align:right}
+.pubs .st.q{color:var(--accent)}
+.pubs .note{grid-column:1/-1;color:var(--muted);font-size:14px}
+.exp{display:flex;flex-direction:column;gap:26px}
+.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px}
+.job h3{font-size:20px}
+.job ul{grid-column:1/-1;margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:15px;display:flex;flex-direction:column;gap:5px;max-width:72ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.two ul{margin:8px 0 0;padding-left:18px;font-size:15px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.skills{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:8px 20px;font-size:15px;margin:0}
+.skills dt{font:500 12px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em;padding-top:3px}
+.skills dd{margin:0}
+.contact{display:flex;flex-direction:column;gap:16px}
+.mail{font:500 clamp(20px,3.4vw,30px)/1.2 var(--display);word-break:break-all}
+footer{border-top:1px solid var(--rule);padding-top:20px;font:400 12px var(--mono);color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:820px){
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:32px}
+  .portrait{width:min(240px,70%);order:-1}
+  section{grid-template-columns:minmax(0,1fr);padding:34px 0}
+  .topics,.two,.feature,.fig{grid-template-columns:minmax(0,1fr)}
+  .posters{grid-template-columns:minmax(0,1fr);max-width:420px}
+  .feature,.thesis{padding:20px}
+  .pubs li{grid-template-columns:minmax(0,1fr)}
+  .pubs .st{text-align:left}
+  .job{grid-template-columns:minmax(0,1fr)}
+  .bar nav{gap:12px;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <nav aria-label="Sections"><a href="#research">Research</a><a href="#thesis">Thesis</a><a href="#work">Work</a><a href="#papers">Papers</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  <button class="toggle" id="theme" type="button" aria-label="Switch colour theme">theme</button>
+</header>
+
+<div class="hero">
+  <div class="txt">
+    <div>
+      <div class="eyebrow">Medical image analysis · Dhaka</div>
+      <h1>Siam Tahsin <em>Bhuiyan</em></h1>
+    </div>
+    <p class="lede">I build medical imaging models that use anatomy as a prior and spend compute only where a case needs it.</p>
+    <ul class="facts">
+      <li><b>Research Assistant</b> · MIRA Wing, CCDS, Independent University, Bangladesh</li>
+      <li><b>BSc CSE</b> · IUB, 2026 · CGPA 3.07/4.00</li>
+      <li><b>39</b> publications · <b>13</b> first-author</li>
+    </ul>
+    <div class="links">
+      <a class="btn primary" href="https://drive.google.com/file/d/1Uckstso6nsUpI_m_5UAPQlEnXfbo_stj/view?usp=sharing" target="_blank" rel="noopener">CV</a>
+      <a class="btn primary" href="https://drive.google.com/file/d/1iHzNdgKMYgqz9mzLYl8u8lbzrNg8KIMH/view?usp=sharing" target="_blank" rel="noopener">Research summary</a>
+      <a class="btn" href="https://scholar.google.com/citations?user=X38W0jEAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="btn" href="https://github.com/siamtbhuiyan" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/siamtbhuiyan/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://orcid.org/0009-0000-1298-1991" target="_blank" rel="noopener">ORCID</a>
+    </div>
+  </div>
+  <img class="portrait" src="images/photo.jpg" width="260" height="260" alt="Portrait of Siam Tahsin Bhuiyan">
+</div>
+
+<section id="research">
+  <h2>Research</h2>
+  <div class="body">
+    <p>I develop deep learning methods for medical image analysis, with an emphasis on clinical relevance and efficiency. I study how anatomical information, such as bone segmentations, can help a model recognize conditions that are hard to see, and I design architectures for different tasks and modalities.</p>
+    <div class="topics">
+      <div><h3>Anatomy-guided diagnosis</h3><p>I trained models to segment nine pelvic bones and used the regions to focus fracture detection. PelFANet fuses raw-image features with anatomy-guided features, so it can generalize to fractures that are invisible on X-ray but confirmed on CT. SecondOpinion asks when the anatomy stream is needed at all.</p></div>
+      <div><h3>Efficient architectures</h3><p>PelviNeXt is a CNN-ViT hybrid for ultrasound and X-ray. CheXNet-CBAM targets lung disease from chest X-ray. RAINet is an involution-based classifier for resource-constrained settings.</p></div>
+      <div><h3>Data curation and auditing</h3><p>I found that the 4,668 images in the public PCOSGen ultrasound set hold only about 225 unique ones. The near-duplication made evaluation overly optimistic. I released a cleaned version.</p></div>
+      <div><h3>Collaboration and mentoring</h3><p>I helped design the double-blind annotation protocol for a private pelvic X-ray segmentation dataset at AMERI, University of Hyogo, and was one of its two annotators. I have mentored more than 30 students and guide more than 10 thesis groups at IUB.</p></div>
+    </div>
+    <div class="headed">
+      <div class="meta">Where I'm headed</div>
+      <p>My anatomy-guided work relies on segmentation masks, which are costly to produce and often missing at test time. I want to reduce that reliance, and to test whether anatomical structure transfers across modalities efficiently.</p>
+    </div>
+  </div>
+</section>
+
+<section id="thesis">
+  <h2>Thesis</h2>
+  <div class="body">
+    <div class="thesis">
+      <span class="tag">Bachelor thesis · IUB · 2026</span>
+      <h3>Towards SecondOpinion: Anatomy-Aware Reasoning from Explicit Priors to Adaptive Gating for Efficient Medical Image Analysis</h3>
+      <p>The thesis moves from segmentation-guided fracture detection, to anatomical guidance for radiographically invisible fractures, to a framework that conditionally allocates parameters for efficient, anatomy-aware reasoning. It is validated across imaging modalities, task difficulties, diseases and organs. Supported by 8 publications, including 2 journal articles (Q1, Q2) and 3 first-author MICCAI workshop papers.</p>
+      <p class="meta">Supervisors: Dr. Md Rashedur Rahman, Dr. Saadia Binte Alam and Dr. Syoji Kobashi</p>
+      <div class="links"><a class="btn" href="https://ar.iub.edu.bd/handle/11348/1580" target="_blank" rel="noopener">Thesis in the IUB repository</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <h2>Selected work</h2>
+  <div class="body">
+    <article class="feature">
+      <div>
+        <span class="tag">Thesis project · MICCAI 2026 EMA4MICCAI · poster</span>
+        <h3>SecondOpinion</h3>
+        <p>A dual-stream framework. Stream A reads the raw image. Stream B, guided by anatomy, runs only when a small GateKeeper network predicts that Stream A's answer cannot be trusted. It was evaluated on a five-class chest X-ray set and a private pelvic fracture set from AMERI, University of Hyogo.</p>
+        <div class="stat">
+          <div><b>98.41%</b>chest X-ray accuracy</div>
+          <div><b>0.990</b>AUROC</div>
+          <div><b>~½</b>of the always-on FLOPs</div>
+        </div>
+        <div class="links"><a class="btn" href="https://doi.org/10.48550/arXiv.2608.01808" target="_blank" rel="noopener">arXiv paper</a></div>
+      </div>
+      <figure class="gate" aria-label="How often the anatomy stream runs, by task">
+        <figcaption>How often the anatomy stream runs, from easier to harder tasks</figcaption>
+        <div class="row"><span>Chest X-ray</span><span class="track"><span class="fill" style="width:9.23%"></span></span><span class="val">9.23%</span></div>
+        <div class="row"><span>Visible fracture</span><span class="track"><span class="fill" style="width:24.12%"></span></span><span class="val">24.12%</span></div>
+        <div class="row"><span>Invisible fracture</span><span class="track"><span class="fill" style="width:45.71%"></span></span><span class="val">45.71%</span></div>
+      </figure>
+    </article>
+
+    <figure class="fig">
+      <a href="images/pelvic-ring-method.jpg" target="_blank" rel="noopener"><img src="images/pelvic-ring-method.jpg" width="1400" height="1886" loading="lazy" alt="Four-panel diagram: conventional classification, ROI-guided classification from a U-Net mask, reference classification from manual masks, and the proposed multi-bone segmentation pipeline"></a>
+      <div>
+        <span class="tag">Scientific Reports · 2026 · Q1</span>
+        <h3>Beyond the Pelvic Ring</h3>
+        <p>I compared four ways to detect a pelvic fracture: the plain image, a region cropped from a U-Net mask, a region cropped from manual annotations, and the proposed pipeline, which segments individual bones, merges the masks and crops the pelvic region. The benchmark covers nine bones.</p>
+        <div class="links"><a class="btn" href="https://www.nature.com/articles/s41598-026-47663-8" target="_blank" rel="noopener">Read the paper</a></div>
+      </div>
+    </figure>
+
+    <div class="posters">
+      <div class="poster">
+        <a class="thumb" href="images/poster-secondopinion.jpg" target="_blank" rel="noopener"><img src="images/poster-secondopinion-thumb.jpg" width="640" height="905" loading="lazy" alt="SecondOpinion poster, MICCAI 2026"></a>
+        <h3>SecondOpinion</h3>
+        <div class="meta">MICCAI 2026 · EMA4MICCAI poster<br><a href="https://doi.org/10.48550/arXiv.2608.01808" target="_blank" rel="noopener">arXiv</a></div>
+      </div>
+      <div class="poster">
+        <a class="thumb" href="images/poster-pelvinext.jpg" target="_blank" rel="noopener"><img src="images/poster-pelvinext-thumb.jpg" width="640" height="905" loading="lazy" alt="PelviNeXt poster, MICCAI 2026"></a>
+        <h3>PelviNeXt</h3>
+        <div class="meta">MICCAI 2026 · CAPI-WOMEN oral<br><a href="https://arxiv.org/abs/2608.20144" target="_blank" rel="noopener">arXiv</a><a href="https://www.kaggle.com/datasets/siamtbhuiyan/pcosgen-deduplicated" target="_blank" rel="noopener">Cleaned dataset</a></div>
+      </div>
+      <div class="poster">
+        <a class="thumb" href="images/poster-pelfanet.jpg" target="_blank" rel="noopener"><img src="images/poster-pelfanet-thumb.jpg" width="640" height="905" loading="lazy" alt="PelFANet poster, MICCAI 2025"></a>
+        <h3>PelFANet</h3>
+        <div class="meta">MICCAI 2025 · EMERGE poster<br><a href="https://link.springer.com/chapter/10.1007/978-3-032-24182-5_10" target="_blank" rel="noopener">Springer</a><a href="https://arxiv.org/abs/2509.13873" target="_blank" rel="noopener">arXiv</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="arc">
+  <h2>The arc</h2>
+  <div class="body">
+    <p>My pelvic imaging work built up in this order. Each step answers a gap left by the one before.</p>
+    <ol class="arc">
+      <li><span class="n">01</span><div><strong>Architecture benchmark</strong><br><span>Which backbones work on small pelvic X-ray sets at all.</span></div></li>
+      <li><span class="n">02</span><div><strong>Preprocessing matters</strong><br><span>How much of the gap comes from input handling, not the network.</span></div></li>
+      <li><span class="n">03</span><div><strong>Patch ensemble</strong><br><span>Local evidence for small fractures. Oral at ICCIT 2025.</span></div></li>
+      <li><span class="n">04</span><div><strong>Segmentation-guided</strong><br><span>Beyond the Pelvic Ring: use bone masks to find the region that matters.</span></div></li>
+      <li><span class="n">05</span><div><strong>Fusion ensemble</strong><br><span>Combine anatomy-guided and image-only predictions.</span></div></li>
+      <li><span class="n">06</span><div><strong>PelFANet</strong><br><span>Fuse anatomy and image features inside one network.</span></div></li>
+      <li><span class="n">07</span><div><strong>SecondOpinion</strong><br><span>Call the anatomy stream only when the first stream cannot be trusted.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="papers">
+  <h2>Papers</h2>
+  <div class="body">
+    <p>39 publications, 13 first-author. A selection is below, and the full list is on <a href="https://scholar.google.com/citations?user=X38W0jEAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>. Many of the co-authored papers come from mentoring bachelor's and master's students on their theses.</p>
+    <ul class="pubs">
+      <li><div><div class="t"><a href="https://www.nature.com/articles/s41598-026-47663-8" target="_blank" rel="noopener">Beyond the pelvic ring: benchmarking multi-bone segmentation for ROI-guided fracture detection</a></div><div class="v"><i>Scientific Reports</i> 16, 24508 (2026)</div></div><div class="st q">Q1 · first author</div></li>
+      <li><div><div class="t"><a href="https://link.springer.com/article/10.1007/s00500-025-10912-5" target="_blank" rel="noopener">Lung disease diagnosis from CXR using a convolutional neural network: a comparative study</a></div><div class="v"><i>Soft Computing</i> 29, 6333–6345 (2025)</div></div><div class="st q">Q2 · first author</div></li>
+      <li><div><div class="t"><a href="https://doi.org/10.48550/arXiv.2608.01808" target="_blank" rel="noopener">SecondOpinion: anatomy-aware gated reasoning for efficient medical image analysis</a></div><div class="v">MICCAI 2026, 2nd Workshop on Efficient Medical AI (EMA4MICCAI)</div></div><div class="st">Poster · first author</div></li>
+      <li><div><div class="t"><a href="https://arxiv.org/abs/2608.20144" target="_blank" rel="noopener">PelviNeXt: a modality-agnostic hybrid network for pelvic imaging in women's health</a></div><div class="v">MICCAI 2026, CAPI-WOMEN Workshop</div></div><div class="st">Oral · first author</div></li>
+      <li><div><div class="t"><a href="https://link.springer.com/chapter/10.1007/978-3-032-24182-5_10" target="_blank" rel="noopener">Invisible yet detected: PelFANet with attention-guided anatomical fusion for pelvic fracture diagnosis</a></div><div class="v">MICCAI 2025 EMERGE Workshop, Springer LNCS 16534</div></div><div class="st">First author</div></li>
+      <li><div><div class="t"><a href="https://ieeexplore.ieee.org/document/11556027/" target="_blank" rel="noopener">CheXNet-CBAM: enhancing large-scale medical pre-training with attention for lung disease diagnosis</a></div><div class="v">IEEE 56th International Symposium on Multiple-Valued Logic (ISMVL), 2026</div></div><div class="st">First author</div></li>
+      <li><div><div class="t"><a href="https://ieeexplore.ieee.org/document/11491331" target="_blank" rel="noopener">Patch-based deep ensemble learning for enhancing pelvic fracture detection</a></div><div class="v">28th International Conference on Computer and Information Technology (ICCIT), 2025</div></div><div class="st">Oral · first author</div></li>
+      <li><div><div class="t">RAINet: multi-scale involutional model for resource-constrained medical image classification across modalities</div><div class="v">MICCAI 2026, 3rd MIRASOL Workshop</div></div><div class="st">Co-author · accepted, yet to be published</div></li>
+      <li><div class="note">Under review: 4 journal manuscripts (3 Q1, 1 Q3).</div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="body">
+    <div class="exp">
+      <div class="job"><h3>Research Assistant</h3><span class="meta">Sept 2026 – present</span>
+        <span class="meta">MIRA Wing, Center for Computational &amp; Data Sciences, IUB · Dhaka</span><span></span>
+        <ul><li>I contribute to the lab's flagship medical AI projects across imaging modalities, organs and clinical tasks.</li><li>I lead and guide 10+ undergraduate and master's thesis groups, from problem formulation to thesis writing.</li><li>I support collaborative projects with AMERI, University of Hyogo, and mentor outgoing HUMAP exchange students.</li><li>I help develop research proposals for externally funded projects.</li></ul></div>
+      <div class="job"><h3>Undergraduate Research Assistant</h3><span class="meta">Sept 2025 – Aug 2026</span>
+        <span class="meta">MIRA Wing, CCDS, IUB · Dhaka</span><span></span>
+        <ul><li>I was first author on two MICCAI 2026 workshop papers, SecondOpinion and PelviNeXt.</li><li>I mentored 30+ bachelor's and master's students on liver and hepatocellular carcinoma segmentation, glioma segmentation, dental and orthopantomogram imaging, and cardiopulmonary disease detection.</li><li>I reviewed and revised most of the lab's code and maintained its central repository.</li></ul></div>
+      <div class="job"><h3>Research Assistant</h3><span class="meta">Sept 2024 – Aug 2025</span>
+        <span class="meta">AMERI, University of Hyogo · Hyogo, Japan</span><span></span>
+        <ul><li>I designed PelFANet and the segmentation-guided framework behind Beyond the Pelvic Ring.</li><li>I co-developed the annotation protocol for the private AMERI pelvic X-ray dataset and annotated it double-blind with consensus masks, under institutional ethical approval.</li><li>I worked with Steel Memorial Hirohata Hospital and Shiga University of Medical Sciences on data access and clinical validation.</li></ul></div>
+      <div class="job"><h3>Undergraduate Research Assistant</h3><span class="meta">Jul 2023 – Aug 2024</span>
+        <span class="meta">Department of CSE, IUB · Dhaka</span><span></span>
+        <ul><li>I was first author on the Soft Computing study of CNNs for lung disease from chest X-rays.</li><li>I built the lab's central code repository, standardizing pipelines for classification, detection and segmentation.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="more">
+  <h2>Recognition</h2>
+  <div class="body">
+    <div class="two">
+      <div><h3>Honors</h3><ul>
+        <li>Best Paper Award (top 5% of papers presented), FICTA 2026, London Metropolitan University, for "YOLO26m-CW: A Water-Augmented Spatial Attention Framework for Robust Riverine Waste Monitoring". I am a co-author, and the paper is yet to be published.</li>
+        <li>HUMAP Scholarship, one-year research stay at the University of Hyogo (2024)</li>
+        <li>Champion, Robo-Soccer, Technoxian National Robotics Championship (2024)</li></ul></div>
+      <div><h3>Service and talks</h3><ul>
+        <li>Reviewer, <i>Scientific Reports</i> (Springer Nature)</li>
+        <li>Reviewer, <i>Discover Applied Sciences</i> (Springer Nature)</li>
+        <li>Presented at MICCAI 2025 (Daejeon), ICMLC 2025 (Bali), ICCIT 2025 (Cox's Bazar) and MICCAI 2026 (Strasbourg)</li></ul></div>
+    </div>
+    <dl class="skills">
+      <dt>Languages</dt><dd>Python, C++, JavaScript</dd>
+      <dt>ML / DL</dt><dd>PyTorch, TensorFlow, scikit-learn, MONAI, Hugging Face</dd>
+      <dt>Imaging</dt><dd>OpenCV, SimpleITK, MITK, 3D Slicer, MIPAV</dd>
+      <dt>Tools</dt><dd>Git, Linux, Jupyter, LaTeX</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="body contact">
+    <p>I am open to graduate research positions in medical image analysis. If your lab works on imaging, efficient models or anatomy-aware learning, I would like to hear from you.</p>
+    <div class="mail" id="mail">siamtbhuiyan@gmail.com</div>
+    <div class="links">
+      <button class="btn primary" id="copy" type="button">Copy email</button>
+      <a class="btn" href="https://www.linkedin.com/in/siamtbhuiyan/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/siamtbhuiyan" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer><span>Siam Tahsin Bhuiyan · Dhaka, Bangladesh</span><span>MIRA Wing, CCDS, Independent University, Bangladesh</span></footer>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById('theme');
+  function dark(){var t=root.getAttribute('data-theme');if(t)return t==='dark';return !!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)}
+  btn.addEventListener('click',function(){root.setAttribute('data-theme',dark()?'light':'dark')});
+  var copy=document.getElementById('copy'),mail=document.getElementById('mail');
+  copy.addEventListener('click',function(){
+    function sel(){var r=document.createRange();r.selectNodeContents(mail);var s=getSelection();s.removeAllRanges();s.addRange(r);copy.textContent='Selected, press copy'}
+    try{navigator.clipboard.writeText(mail.textContent).then(function(){copy.textContent='Copied'},sel)}catch(e){sel()}
+    setTimeout(function(){copy.textContent='Copy email'},2200);
+  });
+})();
+</script>
+</body>
+</html>
