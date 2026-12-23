@@ -1,0 +1,10 @@
+{
+const $=i=>document.getElementById(i);
+pick('ds',v=>{const[f,n]=v==='vis'?[168,60]:[23,12];$('cases').innerHTML='<i class="f"></i>'.repeat(f)+'<i></i>'.repeat(n);$('nf').textContent=f+' fractures';$('nn').textContent=n+' normal cases';$('use').textContent=v==='vis'?'Used for training and testing, with five-fold cross-validation.':'Used for testing only. The model never saw an invisible fracture during training.'});
+const ST=['Each stream passes its own feature maps through a separate 3\u00d73 convolution, so the X-ray and bone features are processed independently.','The two sets of feature maps are joined along the channel dimension.','CBAM weights the joined features twice: first by channel (which features matter), then by location (where in the image they matter).','A 1\u00d71 convolution compresses the result into one set of fused features.','The fused features pass through a 3\u00d73 convolution and are added back to each original stream. Both streams continue separately, each now carrying information from the other.'];
+pick('st',v=>{[...$('fab').children].forEach((d,i)=>d.className=i==v?'on':i<v?'dn':'');$('sd').textContent=ST[v]});
+const CH=[64,64,128,128,256,256,512,512];$('blk').innerHTML=CH.map(c=>`<div style="height:${c/512*100}%"></div>`).join('');$('bl').innerHTML=CH.map(c=>`<span>${c}</span>`).join('');
+const R=[[['ImageNet',89.61,80],['DRR20',92.9,85.2],['ImageNet+DRR20',92.8,83.9],['ImageNet+DRR20 Full',91.51,83.3],['PelFANet',93.34,84.71]],[['ImageNet',75.49,72.7],['DRR20',80.02,78.6],['ImageNet+DRR20',71.4,72.1],['ImageNet+DRR20 Full',68.96,77.5],['PelFANet',86.88,81.23]]],M=[[88.68,92.21,78.33],[82.29,84.35,78.33]];
+let s=1,m=0;const draw=()=>{const a=R[s];dotplot('dp','ax',a.map(r=>[r[0],r[m+1],null,null,r[0]==='PelFANet']),60,100,10,2);const d=a[4][m+1]-a[1][m+1];$('rd').textContent=`PelFANet is ${Math.abs(d).toFixed(1)} points ${d>0?'above':'below'} DRR20, the strongest earlier method, on ${m?'F1 score':'AUC'} for ${s?'invisible':'visible'} fractures.`;M[s].forEach((v,i)=>$('m'+i).textContent=v.toFixed(2)+'%')};
+pick('rs',v=>{s=+v;draw()});pick('rm',v=>{m=+v;draw()});copyCite();
+}
