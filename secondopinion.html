@@ -18,7 +18,7 @@
 @media(max-width:640px){.facts{grid-template-columns:minmax(0,1fr);gap:16px}}
 </style>
 <header class="band top"><div class="in"><p style="font-weight:600;margin-bottom:16px">MICCAI 2026, EMA4MICCAI workshop</p><h1>SecondOpinion</h1><p class="sub">Anatomy-aware gated reasoning for efficient medical image analysis</p><p class="lead">Most diagnostic models use the same amount of computation for every image. SecondOpinion classifies every image with one network, and runs a second, anatomy-guided network only when the first prediction is likely to be wrong.</p>
-<div class="row" style="margin-top:26px"><a class="btn" href="https://arxiv.org/abs/2608.01808">Paper</a><a class="btn alt" href="assets/poster-secondopinion.webp">Poster</a><a class="btn alt" href="https://hdl.handle.net/11348/1580">Thesis</a></div>
+<div class="row" style="margin-top:26px"><a class="btn" href="https://arxiv.org/abs/2608.01808" target="_blank" rel="noopener">Paper</a><a class="btn alt" href="assets/poster-secondopinion.webp" target="_blank" rel="noopener">Poster</a><a class="btn alt" href="https://hdl.handle.net/11348/1580" target="_blank" rel="noopener">Thesis</a></div>
 <p class="au">Siam Tahsin Bhuiyan, Rashedur Rahman, Sefatul Wasi, Riyadul Islam, Syoji Kobashi, Ashraful Islam, Saadia Binte Alam</p></div></header>
 
 <section class="band" id="gate"><div class="in"><h2>How often the second stream runs</h2><p class="lead">Stream A classifies every image. GateKeeper then estimates whether that prediction is correct, and sends the doubtful cases to Stream B. More cases are sent on the harder tasks.</p>
