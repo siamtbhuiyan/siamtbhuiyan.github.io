@@ -17,3 +17,12 @@ nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid
 footer{padding:28px max(5vw,18px) 40px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}footer .in{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 .stack{display:grid}.stack>span{grid-area:1/1;visibility:hidden}.stack>.on{visibility:visible}
+img[data-lb][role=button],a[href$=".webp"] img{cursor:zoom-in}
+.exp{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:12px;border:0;background:rgb(9 10 13/.66);color:#fff;display:grid;place-items:center;z-index:2}.exp svg,.film .exp svg{position:static;width:20px;height:20px;inset:auto;aspect-ratio:1}
+.lb{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:rgb(6 5 12/.9);color:#f2f0f8;overflow:hidden}.lb::backdrop{background:none}
+.lbs{position:absolute;inset:0;overflow:auto;display:flex;padding:58px 0 62px;touch-action:pinch-zoom;overscroll-behavior:contain;scrollbar-width:none}.lbs.z{padding:0;touch-action:pan-x pan-y pinch-zoom}
+.lbw{position:relative;margin:auto;flex:none;cursor:zoom-in;user-select:none;-webkit-user-select:none}.z .lbw{cursor:grab}.lbw img{width:100%;height:auto;max-width:none;border-radius:8px}.z .lbw img{border-radius:0}.lbw svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lbc{position:absolute;left:0;right:0;bottom:0;max-width:none;padding:14px 20px 18px;text-align:center;font-size:15px;pointer-events:none;text-wrap:balance}.lbs.z+.lbc{visibility:hidden}
+.lb>button{position:absolute;width:46px;height:46px;border:0;border-radius:50%;background:rgb(45 40 62/.85);color:#fff;display:grid;place-items:center}.lb>button:hover{background:rgb(80 72 108/.95)}.lb>button svg{width:22px;height:22px}.lbx{top:10px;right:12px}.lbp{left:12px;top:calc(50% - 23px)}.lbn{right:12px;top:calc(50% - 23px)}
+.lbs.z~.lbp,.lbs.z~.lbn{visibility:hidden}
+@media(max-width:700px){.lbp,.lbn{top:auto!important;bottom:52px}.lbs:not(.z){padding-bottom:104px}}
