@@ -1,6 +1,6 @@
 {
-// Paste public links here and the CV and Research summary buttons appear by themselves.
-const LINKS={cv:'',summary:''};
+// CV and Research summary links. An empty link hides its buttons.
+const LINKS={cv:'https://drive.google.com/file/d/1Uckstso6nsUpI_m_5UAPQlEnXfbo_stj/view',summary:'https://drive.google.com/file/d/1iHzNdgKMYgqz9mzLYl8u8lbzrNg8KIMH/view'};
 document.querySelectorAll('[data-link]').forEach(a=>{const u=LINKS[a.dataset.link];if(u){a.href=u;a.target='_blank';a.rel='noopener';a.hidden=false}});
 const $=i=>document.getElementById(i);
 
